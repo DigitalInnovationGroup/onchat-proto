@@ -1,0 +1,14 @@
+syntax = "proto3";
+package request;
+
+message Request {
+  string session = 1;
+  string lng = 2;
+  RequestKind kind = 3;
+  oneof payload {
+    int64 id = 4;
+  }
+}
+enum RequestKind {
+  NONE = 0;
+}

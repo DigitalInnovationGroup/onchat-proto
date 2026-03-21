@@ -1,0 +1,7 @@
+syntax = "proto3";
+package response;
+
+message Response {
+  int32 code = 1;
+  int32 detail = 2;
+}
