@@ -1,8 +1,13 @@
 syntax = "proto3";
-package response;
-
-message User {
-  string id = 1;
-  repeated string names = 2;
+package user;
+message UserData {
+  int64 id = 1;
+  UserName name = 2;
   string email = 3;
+  string session = 4;
+}
+message UserName {
+  int64 id = 1;
+  string first = 2;
+  string last = 3;
 }

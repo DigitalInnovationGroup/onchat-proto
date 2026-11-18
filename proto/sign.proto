@@ -1,0 +1,30 @@
+syntax = "proto3";
+package sign;
+import "user.proto";
+import "date.proto";
+import "geo.proto";
+message Sign {
+  user.UserData user = 1;
+}
+enum SignMethod {
+  SIGN_NONE = 0;
+  PHONE = 1;
+  EMAIL = 2;
+}
+message SignUp {
+  user.UserName name = 1;
+  geo.Geo geo = 2;
+  date.Date birth = 3;
+  SignMethod method = 4;
+  string phone = 5;
+  string email = 6;
+  string password = 7;
+  bool send = 8;
+  string code = 9;
+}
+message SignIn {
+  SignMethod method = 1;
+  string phone = 2;
+  string email = 3;
+  string password = 4;
+}

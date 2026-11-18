@@ -1,0 +1,26 @@
+syntax = "proto3";
+package geo;
+message Geo {
+  GeoItem country = 1;
+  GeoItem region = 2;
+  GeoItem city = 3;
+}
+message GeoItem {
+  uint32 id = 1;
+  map<string, string> names = 2;
+}
+enum GeoKind {
+  GEO_NONE = 0;
+  COUNTRY = 1;
+  REGION = 2;
+  CITY = 3;
+}
+message GeoGet {
+  GeoKind kind = 1;
+  Geo geo = 2;
+}
+message GeoList {
+  repeated GeoItem countries = 1;
+  repeated GeoItem regions = 2;
+  repeated GeoItem cities = 3;
+}

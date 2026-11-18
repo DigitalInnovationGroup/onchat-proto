@@ -1,14 +1,25 @@
 syntax = "proto3";
 package request;
-
+import "sign.proto";
+import "geo.proto";
 message Request {
   string session = 1;
   string lng = 2;
-  RequestKind kind = 3;
+  string ua = 3;
+  RequestKind kind = 4;
   oneof payload {
-    int64 id = 4;
+    int64 id = 5;
+    sign.SignUp SignUpRequest = 6;
+    sign.SignIn SignInRequest = 7;
+    geo.GeoGet GeoGetRequest = 8;
   }
 }
 enum RequestKind {
   NONE = 0;
+  SIGN_UP = 1;
+  SIGN_IN = 2;
+  SIGN_RESTORE = 3;
+  SIGN_OUT = 4;
+  SIGN_UPDATE = 5;
+  GEO_GET = 6;
 }

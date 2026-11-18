@@ -1,7 +1,12 @@
 syntax = "proto3";
 package response;
-
+import "sign.proto";
+import "geo.proto";
 message Response {
   int32 code = 1;
   int32 detail = 2;
+  oneof payload {
+    sign.Sign SignResponse = 3;
+    geo.GeoList GeoListResponse = 4;
+  }
 }
